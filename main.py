@@ -84,7 +84,7 @@ class PasswordVaultApp:
             self.show_main_vault_screen()
         else:
             messagebox.showerror("Access Denied", "Incorrect master password.")
-            self.master_entry.delete(0, tk.END)
+]            self.master_entry.delete(0, tk.END)
 
     def show_main_vault_screen(self):
         for widget in self.root.winfo_children():
@@ -199,11 +199,11 @@ class PasswordVaultApp:
 
         index = self.tree.index(selected[0])
         password = self.credentials[index].get("password", "")
-        if password:
-            pyperclip.copy(password)
-            messagebox.showinfo("Copied", "Password copied to clipboard.")
-        else:
-            messagebox.showwarning("No password", "No password found for this entry.")
+        # if password:
+        #     pyperclip.copy(password)
+        #     messagebox.showinfo("Copied", "Password copied to clipboard.")
+        # else:
+        #     messagebox.showwarning("No password", "No password found for this entry.")
 
     def delete_selected(self):
         selected = self.tree.selection()
@@ -226,4 +226,5 @@ class PasswordVaultApp:
 if __name__ == "__main__":
     root = tk.Tk()
     app = PasswordVaultApp(root)
+
     root.mainloop()
